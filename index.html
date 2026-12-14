@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: без този ред страницата изглежда миниатюрна на телефон -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дефиле на младото вино – карта на локациите</title>
+
+  <!-- Leaflet: безплатна библиотека за интерактивни карти (картата е от OpenStreetMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== ГОРНА ЛЕНТА ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🍷</span>
+      <div>
+        <h1 id="festival-name">Дефиле на младото вино</h1>
+        <p class="brand-sub" id="festival-info"></p>
+      </div>
+    </div>
+    <button class="btn btn-ghost" id="open-ranking" type="button">🏆 Класация</button>
+  </header>
+
+  <!-- ===== ТЪРСЕНЕ И ФИЛТРИ ===== -->
+  <section class="controls" aria-label="Търсене и филтри">
+    <label class="search">
+      <span class="visually-hidden">Търсене по име на винарна, храна или локация</span>
+      <span aria-hidden="true">🔎</span>
+      <input id="search" type="search" placeholder="Търси винарна, храна или къща…" autocomplete="off">
+    </label>
+
+    <div class="chips" role="group" aria-label="Филтър по вид">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Всички</button>
+      <button class="chip" type="button" data-filter="wine" aria-pressed="false">🍷 Винарни</button>
+      <button class="chip" type="button" data-filter="food" aria-pressed="false">🧀 Храна</button>
+      <button class="chip" type="button" data-filter="new" aria-pressed="false">✨ Нови участници</button>
+    </div>
+
+    <div class="status-row">
+      <!-- aria-live: екранните четци прочитат промяната на глас -->
+      <p id="result-count" aria-live="polite"></p>
+      <button class="btn btn-link" id="clear" type="button" hidden>✕ Изчисти</button>
+    </div>
+  </section>
+
+  <!-- ===== ОСНОВНА ЧАСТ: КАРТА + СПИСЪК ===== -->
+  <main class="layout">
+    <div class="map-wrap">
+      <div id="map" role="region" aria-label="Карта на фестивалните локации"></div>
+      <p class="map-note">Позициите са сверени с адресите в OpenStreetMap. Номерата съвпадат със списъка.</p>
+    </div>
+
+    <div class="side">
+      <!-- Списък с локации -->
+      <section id="list-view" aria-label="Списък с локации">
+        <ul id="location-list" class="location-list"></ul>
+
+        <!-- Показва се само когато няма резултати -->
+        <div id="empty" class="empty" hidden>
+          <p class="empty-icon" aria-hidden="true">🍇</p>
+          <h2>Няма намерени резултати</h2>
+          <p>Опитайте с друга дума или изчистете филтрите.</p>
+          <button class="btn" id="empty-clear" type="button">Изчисти търсенето</button>
+        </div>
+      </section>
+
+      <!-- Детайли за избрана локация -->
+      <section id="detail-view" class="detail" hidden aria-labelledby="detail-title">
+        <button class="btn btn-link back" id="back" type="button">← Всички локации</button>
+        <h2 id="detail-title" tabindex="-1"></h2>
+        <p class="detail-en" id="detail-en"></p>
+        <p class="detail-meta" id="detail-meta"></p>
+        <h3>Участници</h3>
+        <ul id="detail-list" class="participant-list"></ul>
+      </section>
+
+      <!-- Класация на гласовете -->
+      <section id="ranking-view" class="detail" hidden aria-labelledby="ranking-title">
+        <button class="btn btn-link back" id="ranking-back" type="button">← Всички локации</button>
+        <h2 id="ranking-title" tabindex="-1">🏆 Любимо вино на публиката</h2>
+        <p class="hint">Демо: гласовете се пазят само в този браузър. В реална версия ще се съхраняват на сървър.</p>
+        <ol id="ranking-list" class="ranking-list"></ol>
+        <div id="ranking-empty" class="empty" hidden>
+          <p>Все още няма гласове. Отворете локация и гласувайте за любимо вино.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Студентски прототип (стаж, ФМИ) за Съвет по туризъм – Пловдив · Данни: участници ДМВ 2023 · Карта © OpenStreetMap
+  </footer>
+
+  <!-- Скриптове: първо Leaflet, после данните, накрая логиката -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

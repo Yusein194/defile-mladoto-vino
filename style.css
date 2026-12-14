@@ -1,0 +1,182 @@
+/*
+  СТИЛОВЕ (как изглежда страницата)
+  Цветовете са в „променливи“ най-горе – смените ли ги тук, се сменят навсякъде.
+*/
+:root {
+  --wine: #7a1f3d;        /* основен цвят – младо вино */
+  --wine-dark: #561229;
+  --wine-light: #f6e8ed;
+  --gold: #c9973a;        /* акцент */
+  --bg: #fbf8f4;          /* фон – топъл крем */
+  --card: #ffffff;
+  --text: #2b2024;
+  --muted: #6f6266;
+  --border: #e7dde0;
+  --food: #3d6b3a;        /* зелено за храна */
+  --food-light: #e8f1e6;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(60, 20, 35, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+
+/* Скрит текст – вижда го само екранен четец за незрящи */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Видим контур при управление с клавиатура (Tab) */
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ===== Горна лента ===== */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(120deg, var(--wine-dark), var(--wine));
+  color: #fff;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { font-size: 32px; }
+.brand h1 { font-size: 1.35rem; letter-spacing: 0.3px; }
+.brand-sub { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
+
+/* ===== Бутони ===== */
+.btn {
+  font: inherit; cursor: pointer;
+  border: 1px solid var(--wine); background: var(--wine); color: #fff;
+  padding: 8px 14px; border-radius: 999px;
+}
+.btn:hover { background: var(--wine-dark); }
+.btn-ghost { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.5); white-space: nowrap; }
+.btn-ghost:hover { background: rgba(255,255,255,0.25); }
+.btn-link { background: none; border: none; color: var(--wine); padding: 4px 0; text-decoration: underline; }
+.btn-link:hover { background: none; color: var(--wine-dark); }
+
+/* ===== Търсене и филтри ===== */
+.controls { padding: 14px 20px 4px; max-width: 1400px; margin: 0 auto; }
+.search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+  padding: 8px 16px; box-shadow: var(--shadow);
+}
+.search input { border: none; outline: none; font: inherit; width: 100%; background: transparent; }
+.search:focus-within { border-color: var(--wine); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  font: inherit; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  padding: 6px 14px; border-radius: 999px;
+}
+.chip[aria-pressed="true"] { background: var(--wine); color: #fff; border-color: var(--wine); }
+
+.status-row { display: flex; align-items: center; gap: 14px; min-height: 36px; }
+#result-count { margin: 6px 0; color: var(--muted); font-size: 0.92rem; }
+
+/* ===== Карта + странична колона ===== */
+.layout {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px;
+  padding: 6px 20px 20px; max-width: 1400px; margin: 0 auto;
+}
+.map-wrap { position: relative; }
+#map {
+  height: 70vh; min-height: 420px;
+  border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border);
+  background: #eee;
+}
+.map-note { margin: 6px 2px 0; font-size: 0.78rem; color: var(--muted); }
+.map-error { padding: 24px; color: var(--muted); }
+
+.side {
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  height: 70vh; min-height: 420px; overflow-y: auto;
+}
+
+/* ===== Списък с локации ===== */
+.location-list { list-style: none; margin: 0; padding: 8px; }
+.location-btn {
+  width: 100%; text-align: left; font: inherit; cursor: pointer;
+  display: flex; gap: 12px; align-items: flex-start;
+  background: none; border: none; border-radius: 10px; padding: 10px;
+}
+.location-btn:hover { background: var(--wine-light); }
+.loc-num {
+  flex: 0 0 30px; height: 30px; border-radius: 50%;
+  background: var(--wine); color: #fff; font-weight: 600; font-size: 0.85rem;
+  display: grid; place-items: center;
+}
+.loc-name { font-weight: 600; display: block; }
+.loc-meta { font-size: 0.85rem; color: var(--muted); }
+
+/* ===== Празно състояние ===== */
+.empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+.empty h2 { color: var(--text); font-size: 1.1rem; margin-bottom: 6px; }
+.empty-icon { font-size: 40px; margin: 0; }
+
+/* ===== Детайли ===== */
+.detail { padding: 16px 18px; }
+.detail h2 { font-size: 1.3rem; margin-top: 8px; }
+.detail h2:focus { outline: none; }
+.detail h3 { font-size: 0.95rem; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+.detail-en { margin: 4px 0; color: var(--muted); font-style: italic; }
+.detail-meta { margin: 8px 0 0; font-size: 0.9rem; }
+.hint { font-size: 0.85rem; color: var(--muted); }
+
+.participant-list { list-style: none; margin: 0; padding: 0; }
+.participant {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.participant-name { font-weight: 600; }
+.participant-en { display: block; font-size: 0.82rem; color: var(--muted); }
+.badges { margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+.badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; }
+.badge-wine { background: var(--wine-light); color: var(--wine); }
+.badge-food { background: var(--food-light); color: var(--food); }
+.badge-new { background: #fbf0d9; color: #8a6212; }
+
+.vote-btn { font-size: 0.85rem; padding: 6px 12px; white-space: nowrap; }
+.vote-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); }
+
+/* ===== Класация ===== */
+.ranking-list { padding-left: 22px; }
+.ranking-list li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ranking-votes { float: right; color: var(--wine); font-weight: 600; }
+
+/* ===== Маркери на картата ===== */
+.marker {
+  width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--wine); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+  display: grid; place-items: center;
+}
+.marker span { transform: rotate(45deg); color: #fff; font-weight: 700; font-size: 12px; }
+.marker.is-selected { background: var(--gold); width: 38px; height: 38px; }
+
+.footer { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 10px 20px 24px; }
+
+/* ===== ТЕЛЕФОН (екрани до 800px) ===== */
+@media (max-width: 800px) {
+  .topbar { padding: 12px 14px; flex-wrap: wrap; }
+  .brand { flex: 1 1 220px; min-width: 0; }
+  .brand h1 { font-size: 1.1rem; }
+  .brand-sub { font-size: 0.78rem; }
+  .brand-mark { font-size: 26px; }
+  .controls { padding: 12px 14px 0; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .chip { white-space: nowrap; }
+  .layout { grid-template-columns: 1fr; padding: 6px 14px 14px; gap: 12px; }
+  #map { height: 42vh; min-height: 260px; }
+  .side { height: auto; min-height: 0; overflow: visible; }
+}
