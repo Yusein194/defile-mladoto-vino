@@ -337,9 +337,11 @@ el.search.addEventListener("input", (event) => {
 el.chips.forEach((chip) => {
   chip.addEventListener("click", () => {
     state.filter = chip.dataset.filter;
-    if (state.view === "ranking") state.view = "list";
+    // Смяната на филтър винаги показва списъка с резултатите
+    state.view = "list";
+    state.selectedId = null;
     render();
-    if (state.view === "list") fitMapTo(getVisibleLocations());
+    fitMapTo(getVisibleLocations());
   });
 });
 
