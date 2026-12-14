@@ -132,6 +132,17 @@ function initMap() {
     marker.on("click", () => openLocation(loc.id));
     markers[loc.id] = marker;
   }
+
+  // Клавиатура: Enter или интервал върху избран (с Tab) пин отваря локацията
+  document.getElementById("map").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const icon = event.target.closest(".leaflet-marker-icon");
+    if (!icon) return;
+    const loc = LOCATIONS.find((l) => l.name === icon.title);
+    if (!loc) return;
+    event.preventDefault();
+    openLocation(loc.id);
+  });
 }
 
 function makeIcon(number, selected) {
