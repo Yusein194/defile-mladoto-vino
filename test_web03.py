@@ -1,5 +1,5 @@
 """
-Автоматични тестове на WEB-03 (55 проверки по изискванията на заданието).
+Автоматични тестове на WEB-03 (62 проверки по изискванията на заданието).
 
 Стартиране:
     pip install playwright
@@ -42,6 +42,10 @@ async def desktop(p):
     tiles = await pg.locator(".leaflet-tile-loaded").count()
     check("Плочките на картата (OpenStreetMap) се зареждат", tiles > 0, f"{tiles} плочки")
     check("Списъкът има 19 локации", await pg.locator(".location-btn").count() == 19)
+    logo_w = await pg.evaluate("document.querySelector('.brand-logo img').naturalWidth")
+    check("Логото на фестивала се зарежда", logo_w > 0, f"{logo_w}px")
+    alt = await pg.get_attribute(".brand-logo img", "alt")
+    check("Логото има текстово описание (alt) за екранни четци", bool(alt), alt)
 
     # Търсене
     await pg.fill("#search", "Тополово"); await pg.wait_for_timeout(500)
@@ -85,6 +89,13 @@ async def desktop(p):
     check("Детайлът показва участниците (Етнографски музей: 5)", parts == 5, str(parts))
     meta = await pg.text_content("#detail-meta")
     check("Детайлът показва информация за обекта", "Старият град" in meta, meta)
+    addr = await pg.text_content("#detail-address")
+    check("Детайлът показва адреса на сградата", "Д-р Стоян Чомаков" in addr, addr)
+    href = await pg.get_attribute("#directions", "href")
+    check("Бутон „Упътване“ води към Google Maps с координатите", href.startswith("https://www.google.com/maps/dir/") and "42.14999" in href, href)
+    check("„Упътване“ се отваря в нов прозорец", await pg.get_attribute("#directions", "target") == "_blank")
+    no_addr = await pg.evaluate("LOCATIONS.filter(l => !l.address).length")
+    check("Всички 19 локации имат адрес", no_addr == 0, str(no_addr))
     sel = await pg.locator(".marker.is-selected").count()
     check("Избраната локация се отличава на картата", sel == 1)
 
@@ -164,7 +175,7 @@ async def offline_map(p):
 async def files(p):
     b = await p.chromium.launch()
     pg = await b.new_page()
-    for f in ["README.md", "data.js", "app.js", "style.css"]:
+    for f in ["README.md", "data.js", "app.js", "style.css", "logo-dmv.png"]:
         r = await pg.goto(URL + f)
         check(f"Файлът {f} е публикуван", r.status == 200)
     await b.close()

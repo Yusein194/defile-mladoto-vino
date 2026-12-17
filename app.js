@@ -188,6 +188,8 @@ const el = {
   detailTitle: document.getElementById("detail-title"),
   detailEn: document.getElementById("detail-en"),
   detailMeta: document.getElementById("detail-meta"),
+  detailAddress: document.getElementById("detail-address"),
+  directions: document.getElementById("directions"),
   detailList: document.getElementById("detail-list"),
   back: document.getElementById("back"),
   rankingBtn: document.getElementById("open-ranking"),
@@ -261,6 +263,10 @@ function renderDetail(visible) {
   el.detailTitle.textContent = `${loc.id}. ${loc.name}`;
   el.detailEn.textContent = loc.nameEn;
   el.detailMeta.textContent = `${FESTIVAL.place} · ${plural(loc.participants.length, "участник", "участници")}${filteredNote}`;
+
+  // Адрес и бутон „Упътване“ – отваря Google Maps с маршрут до сградата
+  el.detailAddress.textContent = `📍 ${loc.address}, Пловдив`;
+  el.directions.href = `https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}&travelmode=walking`;
 
   el.detailList.innerHTML = items.map((part) => {
     const isWine = part.type === "wine";

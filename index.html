@@ -15,11 +15,11 @@
   <!-- ===== ГОРНА ЛЕНТА ===== -->
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">🍷</span>
-      <div>
-        <h1 id="festival-name">Дефиле на младото вино</h1>
-        <p class="brand-sub" id="festival-info"></p>
-      </div>
+      <!-- Логото на фестивала (от материалите на сдружението), в бял вариант за тъмния фон -->
+      <h1 class="brand-logo">
+        <img src="logo-dmv.png" alt="Фестивал „Дефиле на младото вино“" width="157" height="60">
+      </h1>
+      <p class="brand-sub" id="festival-info"></p>
     </div>
     <button class="btn btn-ghost" id="open-ranking" type="button">🏆 Класация</button>
   </header>
@@ -73,6 +73,10 @@
         <h2 id="detail-title" tabindex="-1"></h2>
         <p class="detail-en" id="detail-en"></p>
         <p class="detail-meta" id="detail-meta"></p>
+        <div class="address-row">
+          <p class="detail-address" id="detail-address"></p>
+          <a class="btn btn-small" id="directions" href="#" target="_blank" rel="noopener">🧭 Упътване<span class="visually-hidden"> (отваря Google Maps в нов прозорец)</span></a>
+        </div>
         <h3>Участници</h3>
         <ul id="detail-list" class="participant-list"></ul>
       </section>
